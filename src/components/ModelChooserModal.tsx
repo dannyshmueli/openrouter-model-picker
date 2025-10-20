@@ -13,6 +13,7 @@ export function ModelChooserModal({
   selectedModel,
   onModelChange,
   onModelSelect,
+  dataSource,
   apiEndpoint,
   fallbackModels,
   theme = 'light',
@@ -21,14 +22,14 @@ export function ModelChooserModal({
   className,
   categorizeByType = false
 }: ModelChooserModalProps) {
-  const { 
-    models, 
-    freeModels, 
-    paidModels, 
-    loading, 
-    error, 
-    refresh 
-  } = useModelData(apiEndpoint, fallbackModels)
+  const {
+    models,
+    freeModels,
+    paidModels,
+    loading,
+    error,
+    refresh
+  } = useModelData(apiEndpoint, fallbackModels, dataSource)
   
   const {
     filteredModels,
@@ -130,7 +131,7 @@ export function ModelChooserModal({
               fontSize: '1rem', 
               fontWeight: '600', 
               margin: '1rem 0 0.5rem', 
-              color: 'var(--or-text)',
+              color: 'var(--mp-text)',
               display: 'flex',
               alignItems: 'center',
               gap: '0.5rem'
@@ -151,7 +152,7 @@ export function ModelChooserModal({
   }
 
   return (
-    <div className={`openrouter-modal ${theme === 'dark' ? 'dark' : ''} ${className || ''}`}>
+    <div className={`model-picker-modal ${theme === 'dark' ? 'dark' : ''} ${className || ''}`}>
       {/* Backdrop */}
       <div 
         className="modal-overlay"
@@ -169,12 +170,12 @@ export function ModelChooserModal({
           {/* Header */}
           <div className="modal-header">
             <h2 className="modal-title">
-              Choose OpenRouter LLM Model
+              Choose AI Model
               {!loading && !error && models.length > 0 && (
                 <span style={{ 
                   fontWeight: '400', 
                   fontSize: '0.875rem', 
-                  color: 'var(--or-text-secondary)',
+                  color: 'var(--mp-text-secondary)',
                   marginLeft: '0.5rem'
                 }}>
                   ({models.length} models{freeModels.length > 0 && `: ${freeModels.length} free, ${paidModels.length} paid`})
@@ -215,7 +216,7 @@ export function ModelChooserModal({
           {filteredModels.some(model => model.reasoning) && (
             <div style={{
               padding: '0.75rem 1.5rem',
-              borderTop: '1px solid var(--or-border)',
+              borderTop: '1px solid var(--mp-border)',
               backgroundColor: '#fef3c7',
               borderLeft: '4px solid #f59e0b',
               fontSize: '0.75rem',
@@ -235,7 +236,7 @@ export function ModelChooserModal({
           {/* Footer */}
           <div style={{
             padding: '1rem 1.5rem',
-            borderTop: filteredModels.some(model => model.reasoning) ? 'none' : '1px solid var(--or-border)',
+            borderTop: filteredModels.some(model => model.reasoning) ? 'none' : '1px solid var(--mp-border)',
             backgroundColor: 'rgba(0, 0, 0, 0.02)',
             display: 'flex',
             alignItems: 'center',
@@ -246,17 +247,17 @@ export function ModelChooserModal({
                 const model = models.find(m => m.id === selectedModel)
                 return (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                    <div style={{ fontSize: '0.875rem', color: 'var(--or-text-secondary)' }}>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--mp-text-secondary)' }}>
                       Selected: <span style={{ 
                         fontWeight: '500', 
-                        color: 'var(--or-text)',
+                        color: 'var(--mp-text)',
                         fontFamily: 'monospace',
                         fontSize: '0.8rem'
                       }}>{selectedModel}</span>
                     </div>
                     {model && (
                       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--or-text-secondary)' }}>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--mp-text-secondary)' }}>
                           {model.name} • {model.provider}
                         </span>
                         {model.reasoning && (
@@ -307,9 +308,9 @@ export function ModelChooserModal({
                 onClick={onClose}
                 style={{
                   padding: '0.5rem 1rem',
-                  color: 'var(--or-text)',
-                  backgroundColor: 'var(--or-background)',
-                  border: '1px solid var(--or-border)',
+                  color: 'var(--mp-text)',
+                  backgroundColor: 'var(--mp-background)',
+                  border: '1px solid var(--mp-border)',
                   borderRadius: '0.5rem',
                   cursor: 'pointer',
                   fontSize: '0.875rem'
@@ -328,7 +329,7 @@ export function ModelChooserModal({
                   fontSize: '0.875rem',
                   border: 'none',
                   cursor: selectedModel ? 'pointer' : 'not-allowed',
-                  backgroundColor: selectedModel ? 'var(--or-primary-color)' : '#d1d5db',
+                  backgroundColor: selectedModel ? 'var(--mp-primary-color)' : '#d1d5db',
                   color: selectedModel ? 'white' : '#6b7280'
                 }}
               >

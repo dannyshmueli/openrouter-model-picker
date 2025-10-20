@@ -20,11 +20,11 @@ export function ModelTable({
 }: ModelTableProps) {
   const getSortIcon = (key: keyof ModelInfo) => {
     if (sortConfig.key !== key) {
-      return <ChevronUp style={{ width: '1rem', height: '1rem', color: 'var(--or-text-secondary)' }} />
+      return <ChevronUp style={{ width: '1rem', height: '1rem', color: 'var(--mp-text-secondary)' }} />
     }
     return sortConfig.direction === 'asc' 
-      ? <ChevronUp style={{ width: '1rem', height: '1rem', color: 'var(--or-primary-color)' }} />
-      : <ChevronDown style={{ width: '1rem', height: '1rem', color: 'var(--or-primary-color)' }} />
+      ? <ChevronUp style={{ width: '1rem', height: '1rem', color: 'var(--mp-primary-color)' }} />
+      : <ChevronDown style={{ width: '1rem', height: '1rem', color: 'var(--mp-primary-color)' }} />
   }
 
   const getFeatureIcon = (feature: string) => {
@@ -68,7 +68,7 @@ export function ModelTable({
           <span style={{ 
             padding: '0.25rem 0.5rem', 
             fontSize: '0.75rem', 
-            color: 'var(--or-text-secondary)', 
+            color: 'var(--mp-text-secondary)', 
             borderRadius: '0.375rem' 
           }}>
             +{hiddenCount} more
@@ -95,7 +95,7 @@ export function ModelTable({
                   cursor: 'pointer',
                   fontSize: '0.875rem',
                   fontWeight: '500',
-                  color: 'var(--or-text)'
+                  color: 'var(--mp-text)'
                 }}
               >
                 Model
@@ -114,7 +114,7 @@ export function ModelTable({
                   cursor: 'pointer',
                   fontSize: '0.875rem',
                   fontWeight: '500',
-                  color: 'var(--or-text)'
+                  color: 'var(--mp-text)'
                 }}
               >
                 Provider
@@ -133,7 +133,7 @@ export function ModelTable({
                   cursor: 'pointer',
                   fontSize: '0.875rem',
                   fontWeight: '500',
-                  color: 'var(--or-text)'
+                  color: 'var(--mp-text)'
                 }}
               >
                 Cost
@@ -152,7 +152,7 @@ export function ModelTable({
                   cursor: 'pointer',
                   fontSize: '0.875rem',
                   fontWeight: '500',
-                  color: 'var(--or-text)'
+                  color: 'var(--mp-text)'
                 }}
               >
                 Context
@@ -160,12 +160,12 @@ export function ModelTable({
               </button>
             </th>
             <th>
-              <span style={{ fontSize: '0.875rem', fontWeight: '500', color: 'var(--or-text)' }}>
+              <span style={{ fontSize: '0.875rem', fontWeight: '500', color: 'var(--mp-text)' }}>
                 Features
               </span>
             </th>
             <th>
-              <span style={{ fontSize: '0.875rem', fontWeight: '500', color: 'var(--or-text)' }}>
+              <span style={{ fontSize: '0.875rem', fontWeight: '500', color: 'var(--mp-text)' }}>
                 Description
               </span>
             </th>
@@ -180,12 +180,12 @@ export function ModelTable({
             >
               <td>
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontWeight: '500', color: 'var(--or-text)' }}>{model.name}</span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--or-text-secondary)' }}>{model.id}</span>
+                  <span style={{ fontWeight: '500', color: 'var(--mp-text)' }}>{model.name}</span>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--mp-text-secondary)' }}>{model.id}</span>
                 </div>
               </td>
               <td>
-                <span style={{ fontSize: '0.875rem', color: 'var(--or-text)' }}>{model.provider}</span>
+                <span style={{ fontSize: '0.875rem', color: 'var(--mp-text)' }}>{model.provider}</span>
               </td>
               <td>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
@@ -205,14 +205,14 @@ export function ModelTable({
                     {model.costTier.charAt(0).toUpperCase() + model.costTier.slice(1)}
                   </span>
                   {model.pricing && (
-                    <div style={{ fontSize: '0.75rem', color: 'var(--or-text-secondary)' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--mp-text-secondary)' }}>
                       In: {formatPrice(model.pricing.input)} | Out: {formatPrice(model.pricing.output)}
                     </div>
                   )}
                 </div>
               </td>
               <td>
-                <span style={{ fontSize: '0.875rem', color: 'var(--or-text)' }}>
+                <span style={{ fontSize: '0.875rem', color: 'var(--mp-text)' }}>
                   {formatContextLength(model.context)}
                 </span>
               </td>
@@ -222,7 +222,7 @@ export function ModelTable({
               <td>
                 <p style={{ 
                   fontSize: '0.875rem', 
-                  color: 'var(--or-text-secondary)', 
+                  color: 'var(--mp-text-secondary)', 
                   maxWidth: '20rem',
                   margin: 0
                 }}>
@@ -236,7 +236,7 @@ export function ModelTable({
       
       {models.length === 0 && (
         <div className="empty-container">
-          <div style={{ fontSize: '1.125rem', fontWeight: '500', marginBottom: '0.5rem', color: 'var(--or-text)' }}>
+          <div style={{ fontSize: '1.125rem', fontWeight: '500', marginBottom: '0.5rem', color: 'var(--mp-text)' }}>
             No models found
           </div>
           <p style={{ fontSize: '0.875rem', textAlign: 'center', maxWidth: '24rem', margin: 0 }}>

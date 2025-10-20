@@ -359,7 +359,7 @@ function ApiExampleModal({ isOpen, onClose, model, apiKey }: ApiExampleModalProp
           fontSize: '0.75rem',
           color: '#6b7280'
         }}>
-          📚 Learn more: <a href="https://openrouter.ai/docs/use-cases/reasoning-tokens" target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6' }}>OpenRouter Reasoning Tokens Documentation</a>
+          📚 Learn more: <a href="https://openrouter.ai/docs/use-cases/reasoning-tokens" target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6' }}>Reasoning Tokens Documentation (OpenRouter)</a>
         </div>
       </div>
     </div>
@@ -402,10 +402,11 @@ export function DemoApp() {
       fontFamily: 'system-ui, sans-serif'
     }}>
       <div style={{ marginBottom: '2rem' }}>
-        <h1 style={{ marginBottom: '1rem' }}>OpenRouter Model Picker Demo</h1>
+        <h1 style={{ marginBottom: '1rem' }}>AI Model Picker Demo</h1>
         <p style={{ color: '#666', marginBottom: '2rem' }}>
-          This demo shows the improved model picker with live data fetching, 
-          proper model filtering, and exact model ID usage. The API key is only used for testing actual model calls.
+          This demo shows the generic AI model picker component with live data fetching,
+          filtering, and sorting. Currently configured to use OpenRouter API as an example data source.
+          The API key is only used for testing actual model calls.
         </p>
       </div>
 
@@ -615,13 +616,13 @@ export function DemoApp() {
           
           <div style={{ marginBottom: '1rem' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>
-              OpenRouter API Key:
+              API Key (OpenRouter):
             </label>
             <input
               type="password"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
-              placeholder="Enter your OpenRouter API key..."
+              placeholder="Enter your API key..."
               onKeyDown={(e) => e.key === 'Enter' && handleApiKeySubmit()}
               style={{
                 width: '100%',
@@ -633,7 +634,7 @@ export function DemoApp() {
               autoFocus
             />
             <small style={{ color: '#6b7280', fontSize: '0.75rem' }}>
-              💡 Your API key is needed to make actual test calls to the OpenRouter API
+              💡 Your API key is needed to make actual test calls to the API (this demo uses OpenRouter)
             </small>
           </div>
 
@@ -730,11 +731,12 @@ export function DemoApp() {
       }}>
         <h3 style={{ marginBottom: '1rem', fontSize: '1.125rem' }}>Key Features</h3>
         <ul style={{ paddingLeft: '1.25rem', color: '#666' }}>
-          <li>✅ Live model fetching from OpenRouter API (no API key needed)</li>
+          <li>✅ Configurable data sources - Use any API or static data</li>
+          <li>✅ Live model fetching from API endpoints (demo uses OpenRouter)</li>
           <li>✅ <strong>🧠 Reasoning model detection</strong> - Automatically detects and highlights o1, DeepSeek R1, and other thinking models</li>
-          <li>✅ <strong>Enhanced deprecated model filtering</strong> - Removes models that cause 404 errors</li>
+          <li>✅ <strong>Enhanced model filtering</strong> - Advanced filtering by provider, cost, capabilities</li>
           <li>✅ Free vs paid model categorization</li>
-          <li>✅ Exact model ID usage (no ":free" suffixes)</li>
+          <li>✅ Custom field mapping for different API structures</li>
           <li>✅ Real model testing with API key (actual completions)</li>
           <li>✅ Improved error handling and fallback models</li>
           <li>✅ Enhanced UI with model statistics</li>

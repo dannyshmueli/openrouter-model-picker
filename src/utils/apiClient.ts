@@ -1,16 +1,39 @@
-import { OpenRouterResponse, ModelInfo, OpenRouterModel } from '../types'
+import { ApiResponse, ModelInfo, ApiModel, DataSourceConfig, FieldMapping, OpenRouterModel } from '../types'
 
 const DEFAULT_API_ENDPOINT = 'https://openrouter.ai/api/v1/models'
 const CHAT_COMPLETION_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
+const DEFAULT_RESPONSE_WRAPPER = 'data'
+
+// Default field mapping for OpenRouter API (legacy behavior)
+const OPENROUTER_FIELD_MAPPING: FieldMapping = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  contextLength: 'context_length',
+  pricing: {
+    input: 'pricing.prompt',
+    output: 'pricing.completion',
+    reasoning: 'pricing.internal_reasoning'
+  },
+  features: {
+    multimodal: ['architecture.input_modalities', 'architecture.modality'],
+    reasoning: 'pricing.internal_reasoning',
+    modality: 'architecture.modality',
+    inputModalities: 'architecture.input_modalities'
+  },
+  provider: 'id' // Extract from ID
+}
 
 export class ApiClient {
   private endpoint: string
+  private dataSource?: DataSourceConfig
   private cache: ModelInfo[] | null = null
   private cacheTimestamp: number = 0
   private readonly CACHE_DURATION = 5 * 60 * 1000 // 5 minutes
 
-  constructor(endpoint?: string) {
+  constructor(endpoint?: string, dataSource?: DataSourceConfig) {
     this.endpoint = endpoint || DEFAULT_API_ENDPOINT
+    this.dataSource = dataSource
   }
 
   async fetchModels(forceRefresh = false): Promise<ModelInfo[]> {
@@ -25,34 +48,75 @@ export class ApiClient {
       }
 
       const response = await fetch(this.endpoint, { headers })
-      
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`)
       }
 
-      const data: OpenRouterResponse = await response.json()
-      
-      const models = this.filterAvailableModels(data.data).map(model => this.transformModel(model))
-      
+      const data: ApiResponse = await response.json()
+
+      // Extract models array from response
+      const responseWrapper = this.dataSource?.responseWrapper || DEFAULT_RESPONSE_WRAPPER
+      const rawModels: ApiModel[] = this.getNestedValue(data, responseWrapper) || data.data || data.models || []
+
+      // Use custom transform or default OpenRouter transform
+      const models = this.dataSource?.transformFn
+        ? rawModels.map(model => this.transformWithCustomFn(model))
+        : this.filterAvailableModels(rawModels as OpenRouterModel[]).map(model => this.transformModel(model))
+
       // Cache the results
       this.cache = models
       this.cacheTimestamp = Date.now()
-      
+
       return models
     } catch (error) {
-      console.error('Failed to fetch models from OpenRouter:', error)
-      
+      console.error('Failed to fetch models:', error)
+
       // Return cached data if available, otherwise fallback models
       if (this.cache) {
         return this.cache
       }
-      
+
       return this.getFallbackModels()
     }
   }
 
   /**
+   * Transform a model using custom transformation function
+   */
+  private transformWithCustomFn(model: ApiModel): ModelInfo {
+    if (!this.dataSource?.transformFn) {
+      throw new Error('Transform function not provided')
+    }
+
+    const partial = this.dataSource.transformFn(model)
+
+    // Fill in required fields with defaults if not provided
+    return {
+      id: partial.id || String(model.id || 'unknown'),
+      name: partial.name || String(model.name || 'Unknown Model'),
+      provider: partial.provider || 'Unknown',
+      costTier: partial.costTier || 'medium',
+      description: partial.description || '',
+      features: partial.features || [],
+      pricing: partial.pricing,
+      context: partial.context,
+      multimodal: partial.multimodal,
+      reasoning: partial.reasoning,
+      streamCancel: partial.streamCancel
+    }
+  }
+
+  /**
+   * Get nested value from object using dot notation path
+   */
+  private getNestedValue(obj: any, path: string): any {
+    return path.split('.').reduce((current, key) => current?.[key], obj)
+  }
+
+  /**
    * Test a model with an actual API call
+   * NOTE: Currently only supports OpenRouter-compatible APIs
    */
   async testModel(modelId: string, apiKey: string, testMessage: string = "Hello! Please respond with a brief greeting."): Promise<{
     success: boolean
@@ -476,5 +540,18 @@ export class ApiClient {
   clearCache(): void {
     this.cache = null
     this.cacheTimestamp = 0
+  }
+}
+
+/**
+ * Helper function to create an OpenRouter data source configuration
+ * Use this for backward compatibility or as a reference for custom configs
+ */
+export function createOpenRouterConfig(apiEndpoint?: string): DataSourceConfig {
+  return {
+    type: 'api',
+    apiEndpoint: apiEndpoint || DEFAULT_API_ENDPOINT,
+    fieldMapping: OPENROUTER_FIELD_MAPPING,
+    responseWrapper: 'data'
   }
 } 

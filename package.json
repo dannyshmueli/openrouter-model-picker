@@ -1,7 +1,7 @@
 {
-  "name": "openrouter-model-picker",
+  "name": "ai-model-picker",
   "version": "1.1.1",
-  "description": "Third-party React component for OpenRouter model selection",
+  "description": "Generic React component for AI model selection with configurable data sources",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -34,7 +34,7 @@
     "preview": "vite preview",
     "preview-demo": "npm run build-demo:local && npx serve demo-dist-local",
     "build-demo:local": "vite build --mode demo-local",
-    "demo": "echo '🎮 Demo Options:' && echo '' && echo '🌐 Live Demo: https://dannyshmueli.github.io/openrouter-model-picker/' && echo '' && echo '🚀 Run Locally:' && echo '1. Clone: git clone https://github.com/dannyshmueli/openrouter-model-picker' && echo '2. Install: npm install' && echo '3. Run: npm run dev'",
+    "demo": "echo '🎮 Demo Options:' && echo '' && echo '🚀 Run Locally:' && echo '1. Clone repository' && echo '2. Install: npm install' && echo '3. Run: npm run dev'",
     "type-check": "tsc --noEmit",
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "prepublishOnly": "npm run build"
@@ -61,14 +61,15 @@
   },
   "keywords": [
     "react",
-    "openrouter",
-    "llm",
-    "llm-model-picker",
     "ai",
+    "llm",
+    "model-picker",
     "model-selection",
     "modal",
     "component",
-    "typescript"
+    "typescript",
+    "configurable",
+    "generic"
   ],
   "author": "Danny Shmueli",
   "license": "MIT",

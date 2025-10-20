@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
     // Demo build configuration
     return {
       plugins: [react()],
-      base: isDemo ? '/openrouter-model-picker/' : '/',  // GitHub Pages path vs local root
+      base: isDemo ? '/ai-model-picker/' : '/',  // GitHub Pages path vs local root
       build: {
         outDir: isDemo ? 'demo-dist' : 'demo-dist-local',
         emptyOutDir: true,
@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
     build: {
       lib: {
         entry: resolve(__dirname, 'src/index.ts'),
-        name: 'OpenRouterModelPicker',
+        name: 'AIModelPicker',
         formats: ['es', 'cjs'],
         fileName: (format) => `index.${format === 'es' ? 'mjs' : 'js'}`
       },

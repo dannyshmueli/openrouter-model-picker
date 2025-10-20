@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { ModelInfo } from '../types'
+import { ModelInfo, DataSourceConfig } from '../types'
 import { ApiClient } from '../utils/apiClient'
 
 interface UseModelDataReturn {
@@ -23,14 +23,18 @@ interface UseModelDataReturn {
 
 export function useModelData(
   apiEndpoint?: string,
-  fallbackModels?: ModelInfo[]
+  fallbackModels?: ModelInfo[],
+  dataSource?: DataSourceConfig
 ): UseModelDataReturn {
   const [models, setModels] = useState<ModelInfo[]>([])
   const [freeModels, setFreeModels] = useState<ModelInfo[]>([])
   const [paidModels, setPaidModels] = useState<ModelInfo[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [apiClient] = useState(() => new ApiClient(apiEndpoint))
+
+  // Use dataSource config if provided, otherwise use legacy endpoint
+  const effectiveEndpoint = dataSource?.apiEndpoint || apiEndpoint
+  const [apiClient] = useState(() => new ApiClient(effectiveEndpoint, dataSource))
 
   const fetchModels = useCallback(async (forceRefresh = false) => {
     try {

@@ -9,7 +9,7 @@ export function LoadingState({ message = 'Loading models...' }: LoadingStateProp
   return (
     <div className="loading-container">
       <Loader2 className="loading-spinner spinner" style={{ width: '2rem', height: '2rem' }} />
-      <p style={{ color: 'var(--or-text-secondary)', textAlign: 'center' }}>{message}</p>
+      <p style={{ color: 'var(--mp-text-secondary)', textAlign: 'center' }}>{message}</p>
     </div>
   )
 }
@@ -26,7 +26,7 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
       <h3 style={{ 
         fontSize: '1.125rem', 
         fontWeight: '500', 
-        color: 'var(--or-text)', 
+        color: 'var(--mp-text)', 
         marginBottom: '0.5rem' 
       }}>
         Failed to load models
@@ -59,13 +59,13 @@ export function EmptyState({ onClearFilters }: EmptyStateProps) {
       <h3 style={{ 
         fontSize: '1.125rem', 
         fontWeight: '500', 
-        color: 'var(--or-text)', 
+        color: 'var(--mp-text)', 
         marginBottom: '0.5rem' 
       }}>
         No models match your criteria
       </h3>
       <p style={{ 
-        color: 'var(--or-text-secondary)', 
+        color: 'var(--mp-text-secondary)', 
         textAlign: 'center', 
         maxWidth: '24rem', 
         marginBottom: '1rem' 
@@ -78,7 +78,7 @@ export function EmptyState({ onClearFilters }: EmptyStateProps) {
           style={{
             padding: '0.5rem 1rem',
             backgroundColor: 'rgba(0, 0, 0, 0.05)',
-            color: 'var(--or-text)',
+            color: 'var(--mp-text)',
             border: 'none',
             borderRadius: '0.5rem',
             cursor: 'pointer',

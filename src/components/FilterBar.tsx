@@ -67,7 +67,7 @@ export function FilterBar({
           left: '0.75rem', 
           top: '50%', 
           transform: 'translateY(-50%)', 
-          color: 'var(--or-text-secondary)', 
+          color: 'var(--mp-text-secondary)', 
           width: '1rem', 
           height: '1rem' 
         }} />
@@ -85,8 +85,8 @@ export function FilterBar({
       <div className="filter-row" style={{ flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-start' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'space-between', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Filter style={{ width: '1rem', height: '1rem', color: 'var(--or-text-secondary)' }} />
-            <span style={{ fontSize: '0.875rem', fontWeight: '500', color: 'var(--or-text)' }}>Filters:</span>
+            <Filter style={{ width: '1rem', height: '1rem', color: 'var(--mp-text-secondary)' }} />
+            <span style={{ fontSize: '0.875rem', fontWeight: '500', color: 'var(--mp-text)' }}>Filters:</span>
           </div>
           
           {/* Clear Filters */}
@@ -105,7 +105,7 @@ export function FilterBar({
         {/* Provider Filter */}
         <div style={{ width: '100%' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', marginBottom: '0.25rem' }}>
-            <span style={{ fontSize: '0.75rem', color: 'var(--or-text-secondary)', textTransform: 'uppercase', fontWeight: '500', minWidth: 'fit-content' }}>Provider:</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--mp-text-secondary)', textTransform: 'uppercase', fontWeight: '500', minWidth: 'fit-content' }}>Provider:</span>
           </div>
           <div style={{ 
             display: 'flex', 
@@ -114,7 +114,7 @@ export function FilterBar({
             maxHeight: '50px',
             overflowY: 'auto',
             padding: '0.375rem',
-            border: '1px solid var(--or-border)',
+            border: '1px solid var(--mp-border)',
             borderRadius: '0.25rem',
             backgroundColor: 'rgba(0, 0, 0, 0.01)'
           }}>
@@ -133,7 +133,7 @@ export function FilterBar({
 
         {/* Cost Tier Filter */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.75rem', color: 'var(--or-text-secondary)', textTransform: 'uppercase', fontWeight: '500' }}>Cost:</span>
+          <span style={{ fontSize: '0.75rem', color: 'var(--mp-text-secondary)', textTransform: 'uppercase', fontWeight: '500' }}>Cost:</span>
           {COST_TIERS.map(tier => (
             <button
               key={tier}
@@ -156,7 +156,7 @@ export function FilterBar({
               onChange={(e) => onFilterChange('showMultimodal', e.target.checked)}
               style={{ width: '0.875rem', height: '0.875rem' }}
             />
-            <span style={{ fontSize: '0.8rem', color: 'var(--or-text)' }}>Multimodal only</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--mp-text)' }}>Multimodal only</span>
           </label>
 
           {/* Reasoning Filter with Warning */}
@@ -168,7 +168,7 @@ export function FilterBar({
                 onChange={(e) => onFilterChange('showReasoning', e.target.checked)}
                 style={{ width: '0.875rem', height: '0.875rem' }}
               />
-              <span style={{ fontSize: '0.8rem', color: 'var(--or-text)' }}>Reasoning only</span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--mp-text)' }}>Reasoning only</span>
             </label>
             <div 
               style={{ 
@@ -177,12 +177,12 @@ export function FilterBar({
                 alignItems: 'center',
                 cursor: 'help'
               }}
-              title="⚠️ Reasoning detection uses pattern matching for known models (o1, DeepSeek R1, Gemini Thinking, etc.). New reasoning models may not be detected. OpenRouter doesn't provide an official reasoning capability field."
+              title="⚠️ Reasoning detection uses pattern matching for known models (o1, DeepSeek R1, Gemini Thinking, etc.). New reasoning models may not be detected automatically."
             >
               <Info style={{ 
                 width: '0.75rem', 
                 height: '0.75rem', 
-                color: 'var(--or-text-secondary)',
+                color: 'var(--mp-text-secondary)',
                 opacity: 0.7
               }} />
             </div>
@@ -197,7 +197,7 @@ export function FilterBar({
                 onChange={(e) => onFilterChange('showStreamCancel', e.target.checked)}
                 style={{ width: '0.875rem', height: '0.875rem' }}
               />
-              <span style={{ fontSize: '0.8rem', color: 'var(--or-text)' }}>Stream cancel only</span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--mp-text)' }}>Stream cancel only</span>
             </label>
             <div 
               style={{ 
@@ -206,12 +206,12 @@ export function FilterBar({
                 alignItems: 'center',
                 cursor: 'help'
               }}
-              title="⚠️ Stream cancellation stops model processing and billing immediately when you abort a request. Provider-dependent: OpenAI, Anthropic, DeepSeek support it; Google, Groq, HuggingFace don't. Critical for cost control in streaming scenarios."
+              title="⚠️ Stream cancellation stops model processing and billing immediately when you abort a request. Provider-dependent: some providers support it (e.g., OpenAI, Anthropic, DeepSeek), others don't (e.g., Google, Groq, HuggingFace). Critical for cost control in streaming scenarios."
             >
               <Info style={{ 
                 width: '0.75rem', 
                 height: '0.75rem', 
-                color: 'var(--or-text-secondary)',
+                color: 'var(--mp-text-secondary)',
                 opacity: 0.7
               }} />
             </div>
@@ -225,7 +225,7 @@ export function FilterBar({
               onChange={(e) => onFilterChange('hideExperimental', e.target.checked)}
               style={{ width: '0.875rem', height: '0.875rem' }}
             />
-            <span style={{ fontSize: '0.8rem', color: 'var(--or-text)' }}>Hide experimental</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--mp-text)' }}>Hide experimental</span>
           </label>
         </div>
       </div>
@@ -236,16 +236,16 @@ export function FilterBar({
         justifyContent: 'space-between', 
         alignItems: 'center', 
         fontSize: '0.8rem', 
-        color: 'var(--or-text-secondary)',
+        color: 'var(--mp-text-secondary)',
         marginTop: '0.5rem',
         paddingTop: '0.5rem',
-        borderTop: '1px solid var(--or-border)'
+        borderTop: '1px solid var(--mp-border)'
       }}>
         <span className="results-count">
           Showing {filterStats.filtered} of {filterStats.total} models
         </span>
         {filterStats.filtered < filterStats.total && (
-          <span style={{ color: 'var(--or-primary-color)', marginLeft: '1rem' }}>
+          <span style={{ color: 'var(--mp-primary-color)', marginLeft: '1rem' }}>
             {filterStats.total - filterStats.filtered} hidden by filters
           </span>
         )}

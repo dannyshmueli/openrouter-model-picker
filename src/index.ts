@@ -9,14 +9,19 @@ export { LoadingState, ErrorState, EmptyState } from './components/LoadingState'
 export { useModelData } from './hooks/useModelData'
 export { useFiltering } from './hooks/useFiltering'
 
-export { ApiClient } from './utils/apiClient'
+export { ApiClient, createOpenRouterConfig } from './utils/apiClient'
 export * from './utils/formatters'
 
 export type {
   ModelInfo,
   ModelChooserModalProps,
-  OpenRouterModel,
-  OpenRouterResponse,
   FilterState,
-  SortConfig
+  SortConfig,
+  DataSourceConfig,
+  FieldMapping,
+  ApiModel,
+  ApiResponse,
+  // Legacy OpenRouter types for backward compatibility
+  OpenRouterModel,
+  OpenRouterResponse
 } from './types' 
